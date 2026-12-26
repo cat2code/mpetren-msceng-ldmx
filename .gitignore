@@ -5,6 +5,7 @@
 .bash_logout
 .profile
 .DS_Store
+.tmp*/
 
 # =========================
 # Python virtual environments
@@ -72,3 +73,11 @@ external/ldmx-sw
 external/ldmx-sw-new/
 external/ci-data/
 external/*
+
+# =========================
+# Powerpoint / Keynote
+# =========================
+
+*.pptx
+*.pptx.inspect.ndjson
+*.key

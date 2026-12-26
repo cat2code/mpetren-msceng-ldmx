@@ -1,0 +1,15 @@
+# Machine learning separates electron showers in the search for dark matter
+
+*When several electrons reach a particle detector at once, their signals merge, an effect physicists call "pile-up". My master's thesis shows that neural networks can disentangle many of these signals, a step towards making use of more measurements in the search for dark matter.*
+
+Most matter in the universe appears to be dark: we see how its gravity affects galaxies, but do not yet know what it consists of. The planned LDMX (Light Dark Matter eXperiment) will search for very light dark matter particles by firing electrons at a thin sheet of tungsten. If something invisible is produced, apparently missing momentum after the collision could reveal it, **much as we can tell that an unseen billiard ball has been struck by watching the visible balls move.**
+
+For this accounting to work, the detector must correctly interpret the visible particles. An electron entering the experiment's calorimeter starts a cascade of new particles, depositing energy in hundreds of small measuring cells. This is called a particle shower. When two or three electrons are recorded within the same short time window, their showers can overlap, **like splashes of paint landing on top of one another**. It then becomes hard to tell which electron caused each reading. Discarding all such events would mean wasting part of the delivered electron beam.
+
+I compared two types of neural networks, Transformer and GravNet. They treated each detector event as an unordered set of measurement points with positions and energies, and were trained on simulated events with known origins. Their task was to assign each calorimeter measurement point to the electron that had contributed the most energy to it.
+
+The Transformer assigned about 84 per cent of measurement points to the correct electron in events with two electrons, and 75 per cent in events with three. Weighting the points by energy raised these figures to around 90 and 83 per cent, respectively. Errors therefore occurred more often in low-energy readings. Separation became harder the closer the showers were and the further they had spread through the calorimeter.
+
+An extended model, which I named TRACE, also estimated whether an event contained two or three electrons and whether several electrons had deposited energy in the same cell. It chose the correct count in 99.983 per cent of test events, but identified the exact set of contributing electrons for only 72 per cent of measurement points. This gap suggests both what the method can already do and where the information becomes truly difficult to untangle: in cells where showers actually mix.
+
+This study is an initial test using simulated data, not a completed search for dark matter or a method ready for real-time use in the experiment. Still, the results show that machine learning can recover useful structure in overlapping showers. In time, this could help LDMX retain more events with several electrons and make better use of its collected data. The work has also produced reusable software for future models and detector studies.
