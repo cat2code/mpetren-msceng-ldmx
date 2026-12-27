@@ -81,3 +81,8 @@ external/*
 *.pptx
 *.pptx.inspect.ndjson
 *.key
+
+# =========================
+# Local agent handover notes
+# =========================
+.thesis_agents/

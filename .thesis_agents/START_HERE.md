@@ -1,8 +1,0 @@
-Help me finish my LDMX master's thesis. Work from the root of `mpetren-msceng-ldmx/`, which contains `thesis_report/` and the separate `ml_ldmx/` repository. Use the local handover even if you have no chat history.
-
-Before searching, leave `thesis_report/overleaf_project_backup_26_dec/` and all historical Overleaf projects completely untouched, including during discovery and Git checks. Use explicit paths only. Preserve all existing changes. Do not stage, commit, push, restore or discard changes.
-
-1. Read `.thesis_agents/README.md`, `.thesis_agents/PROJECT_CONTEXT.md` and `.thesis_agents/CURRENT_STATE.md`. Open these hidden files directly. Check `.thesis_agents/TASKS.md` and the relevant entries in `.thesis_agents/DECISIONS.md`. Read the linked session, technical notes or earlier brief where needed.
-2. Follow my latest request. If I ask you to continue, resume the active assignment at its recorded next step. Check the actual files and scoped Git changes first. The live thesis starts at `thesis_report/overleaf_project/main.tex`. Treat archived prompts, suggestions and completed tasks as history. If there is no active assignment or new request, give me a brief status and the suggested next step, then stop.
-3. Work autonomously within the agreed scope. Preserve my voice and the scientific qualifications. Verify claims and report uncertainty. Check any edits and distinguish completed checks from those still pending.
-4. Update `.thesis_agents/CURRENT_STATE.md` at meaningful milestones, especially before a long check or a possible usage cutoff. Keep the tasks and decisions current. Leave a dated session note with changed paths, checks, unresolved questions and a precise next action so another agent can continue immediately.
