@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \caption{Permutation-aligned performance of the matched baseline models
+    on their \(100{,}000\)-event test sets. Energy-weighted accuracy is pooled
+    over the reconstructed hit energy. All values are percentages.}
+    \label{tab:results_baseline_performance}
+    \begin{tabular}{llcccc}
+        \hline
+        Multiplicity & Model & Pooled hit & Mean event & Median event & Energy-weighted \\
+        \hline
+        \(2e\) & Transformer & 84.20 & 83.73 & 85.90 & 89.76 \\
+        \(2e\) & GravNet & 83.79 & 83.32 & 85.77 & 89.26 \\
+        \(3e\) & Transformer & 74.84 & 74.40 & 75.82 & 83.18 \\
+        \(3e\) & GravNet & 74.01 & 73.55 & 75.14 & 82.13 \\
+        \hline
+    \end{tabular}
+\end{table}

@@ -1,0 +1,175 @@
+\input{config/env}
+\input{config/glossary}
+
+\begin{document}
+\pagenumbering{gobble}
+
+% ------------------------------------------------
+% Title page + abstract
+% ------------------------------------------------
+\begin{titlepage}
+\begin{center}
+  \noindent\rule{\textwidth}{4pt}
+  \vspace{0.20in}
+
+  {\LARGE \bfseries Learning to Separate: Set-Based Neural Reconstruction of Overlapping Electron Showers in LDMX \par}
+  \vspace{0.7em}
+
+% From Hits to Showers: Set-Based Neural Reconstruction under Electron Pile-Up in LDMX
+
+% From Hits to Showers: Set-Based Neural Reconstruction of Electron Showers in the LDMX ECal
+
+% Resolving Overlap: Set-Based Neural Reconstruction of Electron Showers in the LDMX ECal
+
+% Learning to Separate: Neural Hit Assignment for Overlapping Electron Showers in LDMX
+
+% Learning to Separate: Set-Based Neural Reconstruction of overlapping electron showers in LDMX
+
+
+
+% One Readout, Many Showers: Set-Based Neural Reconstruction for LDMX
+
+%Machine Learning Methods for Hit-Level Electron Shower Reconstruction under Pile-Up Conditions for the Light Dark Matter eXperiment 
+
+% Hit-Level Electron Shower Reconstruction Using Machine Learning Methods in the Light Dark Matter eXperiment
+
+% Representing Detector Elements as Unordered Sets and Using Machines Learning to Separate Electron Showers of Pile-Up Events
+
+% Machine Learning Based Methods for ECal Shower Separation for the Light Dark Matter eXperiment
+
+% Representing Detector Elements as Unordered Sets and Using Machines Learning to Separate Electron Showers of Pile-Up Events
+
+% Graph Neural Network--Based Heterogonerous Detector Reconstruction in LDMX under Pile-Up Conditions
+
+% Machine Learning Methods 
+
+  {\large Eliot Montesino Petrén\par}
+  \vspace{0.35em}
+  {\normalsize Lund University -- Faculty of Engineering (LTH)\par}
+  \vspace{0.2em}
+  {\normalsize \texttt{eliot@mpetren.se}\par}
+  \vspace{0.45em}
+  {\normalsize Supervisor: Lene-Kristian Bryngemark\par}
+  {\normalsize Co-supervisor: Ruth Pöttgen\par}
+
+  \vspace{0.7em}
+  {\normalsize Master's Thesis, 30 ECTS credits\par}
+  {\normalsize Master of Science in Engineering: Engineering Physics\par}
+
+  \vspace{0.18in}
+  \noindent\rule{\textwidth}{1pt}
+\end{center}
+
+\vspace{0.35in}
+
+\begin{abstract}
+\input{sections/00abstract}
+\end{abstract}
+
+\vfill
+
+\begin{center}
+  \today
+\end{center}
+\end{titlepage}
+
+% ------------------------------------------------
+% Acknowledgements
+% ------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+
+My sincerest gratitudes goes to my supervisor Lene-Kristian Bryngemark, for their continous guidance, discussions and support. I am also grateful to my co-supervisor, Ruth Pöttgen, who also supported me and the group of thesis students working within \gls{ldmx} and provided valuable feedback throughout the project.
+
+I would also like to thank my fellow thesis students in \gls{ldmx} for the productive discussions during our workshops, their encouragement and our shared determination to bring our theses to completion.
+
+I want to direct my thanks to my partner Tilde Bonnevier Wallstedt for her support and inspiration to write a thesis in particle physics. My friend Axel Helgstrand also deserves my thanks for the same reason and for directing me to \gls{ldmx} specifically. 
+
+Last, and also least, I would like to thank my two cats Shiro and Nemo, who assisted my work by performing random walk on my keyboard; Expanding the search space of possible solutions.
+
+.
+
+
+\textbf{OTHER TITLE SUGGESTIONS:}
+
+Separating Overlapping Electron Showers in LDMX: A Set-Based Neural Reconstruction Study
+
+From Hits to Showers: Set-Based Neural Reconstruction under Electron Pile-Up in LDMX
+
+Resolving Electron Pile-Up in LDMX: Hit-Level Reconstruction with Transformers and GravNet
+
+Resolving the Overlap: Hit-Level Electron Shower Reconstruction with Transformers and GravNet
+
+Learning to Separate: Neural Hit Assignment for Overlapping Electron Showers in LDMX
+
+Untangling Electron Showers: Neural Reconstruction of Multi-Electron Events in LDMX
+
+Learning the Origin: Hit-Level Reconstruction of Electron Showers under LDMX Pile-Up
+
+
+
+
+% ------------------------------------------------
+% Table of contents
+% ------------------------------------------------
+\clearpage
+\tableofcontents
+
+% ------------------------------------------------
+% Main matter
+% ------------------------------------------------
+\clearpage
+\pagenumbering{arabic} % start numbering here
+%\section*{Notes and stuff}
+%\input{sections/0stuff}
+
+\newpage
+\section{Introduction}
+\input{sections/1introduction.tex}
+
+\newpage
+\section{Background}
+\input{sections/2theory.tex}
+
+%\section{Data and Simulation}
+%\input{sections/3GNN.tex}
+
+\section{Methodology}
+\label{sec:method}
+\input{sections/4Methodology}
+
+\section{Results and Discussion}
+\input{sections/5Results}
+
+%\section{Discussion}
+%\input{sections/6Discussion}
+
+\section{Conclusions and Outlook}
+\input{sections/7Conclusion}
+
+% ------------------------------------------------
+% Bibliography
+% ------------------------------------------------
+\clearpage
+\section{References}
+\printbibliography[heading=none]
+
+% ------------------------------------------------
+% Glossary / abbreviations
+% ------------------------------------------------
+\clearpage
+\section*{Abbreviations and Glossary}
+\addcontentsline{toc}{section}{Abbreviations and Glossary}
+\printglossaries
+
+% ------------------------------------------------
+% Appendix
+% ------------------------------------------------
+\clearpage
+\section{Appendix}
+\label{sec:appendix}
+\input{sections/8Appendix.tex}
+
+\end{document}

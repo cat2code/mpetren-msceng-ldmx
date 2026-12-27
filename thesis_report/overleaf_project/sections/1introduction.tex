@@ -1,79 +1,55 @@
 \glsresetall
+The \gls{ldmx} is designed to search for sub-GeV dark matter by measuring
+how the momentum of a beam electron changes as it crosses a thin target.
+A large imbalance that visible particles cannot account for could signal
+the production of invisible particles \cite{ldmx2025-overview}. Increasing
+the beam intensity gives more opportunities to observe a rare interaction.
+It also makes it more likely that several electrons arrive in the same
+readout window. How much of the detector response can then be attributed
+to each electron?
 
-\Gls{dm} is an invisible form of matter whose subatomic nature remains
-unknown, motivating searches for physics beyond the \gls{sm}. The \gls{ldmx}
-searches for sub-GeV dark matter through a missing-momentum signature in
-electron fixed-target interactions. Invisible-particle production would
-appear as an imbalance between the incoming electron momentum and the
-reconstructed visible final state. Reliable reconstruction of beam-electron
-activity is therefore essential
-\cite{cirelli2026-darkmatter,akesson2018-ldmx,ldmx2025-overview}.
+Each electron can produce a shower spanning many cells of the
+\gls{ecal}. Under these \gls{pile-up} conditions, two showers may overlap
+across several layers and even deposit energy in the same cell. The
+readout then gives one hit with a single energy. The pattern of hits in
+neighbouring layers may still reveal which shower contributed most.
+Upstream measurements from the \gls{ts} provide further clues about
+the number and positions of the incoming electrons.
 
-In experimental particle physics, \emph{reconstruction} uses detector
-measurements to infer physically meaningful properties of the underlying
-particle event. At increased beam intensity, several electrons can enter the same detector
-readout window and produce overlapping showers in the \gls{ecal}. Their
-detector activity can then become difficult to associate with individual
-electrons. Rejecting all multi-electron events would discard part of the
-delivered beam, while reliable reconstruction could make a larger fraction of
-recorded events useful and improve the practical physics reach of the
-experiment \cite{ldmx2025-overview}.
+Simulation makes it possible to trace each deposit back to a beam electron.
+These associations provide training examples for supervised \gls{ml}.
+The models studied here treat each event as an unordered set of detector
+objects. This allows them to learn how the interpretation of a hit depends
+on the rest of the event, even when the number of objects varies.
 
-This thesis investigates modern supervised \gls{ml} methods for separating showers
-in simulated \(2e\) and \(3e\) events. The principal task assigns each
-selected \gls{ecal} hit to the electron responsible for the largest simulated
-deposited-energy contribution. Each event is represented as an unordered,
-variable-size collection of reconstructed \gls{ecal} hits and
-\gls{tpad}-track observations from the \gls{ts}. This preserves the irregular
-detector structure and allows both subdetectors to be processed jointly
-without projecting the event onto a fixed image.
+\subsection{Research Questions}
 
-A GravNet \gls{gnn} and a Transformer encoder provide two fixed-multiplicity
-baseline architectures. Their reconstruction quality, model size and observed
-training behaviour are compared, and sensitivity to the \gls{tpad} input is
-evaluated through ablation. An exploratory \gls{mlpf}-inspired model,
-named the \gls{trace}, extends the task to a mixed \(2e/3e\) sample. It predicts electron-slot
-validity, the set of electron contributors to each hit and their
-deposited-energy fractions. Electron count and dominant hit origin are then
-derived consistently from these outputs
-\cite{qasim2019-gravnet,pata2021-mlpf,pata2026-mlpf}.
+The study addresses three questions in simulated events containing
+either two (\(2e\)) or three (\(3e\)) beam electrons.
 
-The study is an offline proof of concept based on simulated non-signal events.
-It does not perform a dark-matter search, establish detector-data performance
-or deploy an online trigger algorithm, because that is out of scope. A further contribution is the reusable
-\texttt{ml\_ldmx} platform, which connects LDMX data preparation, supervised
-target construction, model training and reproducible evaluation and future studies, and is intended to support future extensions of the reconstruction methods developed here \cite{ml_ldmx-github}.
+\begin{enumerate}
+    \item Given the electron count, how accurately can GravNet and a
+    Transformer assign each selected ECal hit to the electron responsible
+    for the largest share of its deposited energy? How do the models
+    compare in size and training time?
+    \item How does assignment accuracy vary with shower separation, depth
+    in the ECal and electron multiplicity? How well does the model's
+    confidence identify difficult cases?
+    \item When the count is unknown, how reliably can a single model
+    distinguish \(2e\) from \(3e\) events while separating the showers?
+\end{enumerate}
 
-\clearpage
-\subsection{Aim and Research Strategy}
+The third question motivated the \gls{trace}. As an exploratory extension,
+TRACE also predicts which electrons contribute to each hit and in what
+proportions.
 
-The work was organised around the following objectives:
+To test how sensitive hit assignment and counting are to the upstream
+measurements, separate studies remove the trigger-pad tracks derived
+from the TS. Since the tracks are removed only at inference time, these
+tests cannot separate the value of the measurements from the effect of
+changing the input distribution.
 
-\begin{itemize}
-    \item \textbf{Investigate shower separation:} determine how reliably
-    supervised models can assign \gls{ecal} hits to their originating electrons in
-    simulated \(2e\) and \(3e\) pile-up events.
-
-    \item \textbf{Build a reusable research platform:} develop the
-    \texttt{ml\_ldmx} pipeline for extracting LDMX simulation data,
-    constructing truth targets, training models and evaluating predictions.
-
-    \item \textbf{Compare model architectures:} evaluate modern set-based neural networks choices GravNet and Transformer baselines using common inputs and targets, considering both
-    reconstruction quality and practical computational properties.
-
-    \item \textbf{Identify limiting conditions:} relate reconstruction
-    performance to electron multiplicity, shower overlap, \gls{ecal} depth and model
-    confidence.
-
-    \item \textbf{Assess heterogeneous detector information:} test whether
-    reconstructed trigger-pad observations provide useful context beyond the
-    \gls{ecal} measurements.
-
-    \item \textbf{Explore a broader reconstruction task:} extend the fixed electron-count hit assignment with the mixed-multiplicity \gls{trace} model, inspired by machine-learning-based particle flow at CMS, which predicts electron-slot validity, contributing-electron sets and energy fractions. Electron count is derived from the valid slots.
-\end{itemize}
-
-The intended outcome is an offline proof-of-concept and a documented basis for
-continued reconstruction studies, rather than a production-grade trigger algorithm,
-a complete detector reconstruction chain or a dark-matter sensitivity study.
-
-\glsresetall
+The study uses full-resolution ECal hits for offline reconstruction of
+simulated events without a dark matter signal. The \texttt{ml\_ldmx}
+framework developed here supports reuse of the data preparation, training
+and evaluation procedures~\cite{ml_ldmx-github}.

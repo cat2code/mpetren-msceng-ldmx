@@ -39,8 +39,8 @@
         graph/.style={ForestGreen!65!black, thick},
         residual/.style={->, thick, dashed, RoyalBlue!75!black}
     ]
-        \node[block] (input) at (-6.2,0)
-            {current node\\representations \(\mathbf{h}_i\)};
+        \node[block, text width=18mm] (input) at (-6.9,0)
+            {node input\\\(\mathbf{h}_i\)};
         \node[learned] (coords) at (-3.75,1.25)
             {learned coordinates\\\(\mathbf{s}_i=\mathbf{W}_s\mathbf{h}_i+\mathbf{b}_s\)};
         \node[learned] (features) at (-3.75,-1.25)
@@ -61,35 +61,32 @@
         \draw[graph, ->, line width=0.7pt] (g4) -- (gi);
 
         \node[operation] (messages) at (2.85,0)
-            {distance-weighted messages\\
-             \(\mathbf{m}_{j\rightarrow i}=w_{ij}\mathbf{f}_j\)\\[-1mm]
-             {\scriptsize \(w_{ij}=e^{-10d_{ij}^{2}}\)}};
+            {messages\\
+             \(\mathbf{m}_{j\rightarrow i}=w_{ij}\mathbf{f}_j\)\\
+             \(w_{ij}=e^{-10d_{ij}^{2}}\)};
         \node[operation] (aggregate) at (5.75,0)
-            {element-wise\\mean and maximum\\
+            {mean and\\maximum\\
              \([\mathbf{a}^{\mathrm{mean}}_i
              \Vert\mathbf{a}^{\mathrm{max}}_i]\)};
         \node[block, text width=21mm] (output) at (8.35,0)
-            {updated node\\representation \(\mathbf{h}'_i\)};
+            {convolution\\output};
         \node[block] (self) at (2.85,-2.0)
             {linear transform of\\the original \(\mathbf{h}_i\)};
 
-        \draw[arrow] (input) -- (coords);
-        \draw[arrow] (input) -- (features);
+        \draw[arrow] (input.east) -- ++(0.35,0) |- (coords.west);
+        \draw[arrow] (input.east) -- ++(0.35,0) |- (features.west);
         \draw[arrow] (coords) -- (-2.05,1.25);
         \draw[arrow] (1.15,1.25) -| (messages.north);
-        \draw[arrow] (features) -- (messages);
+        \draw[arrow] (features.east) -| (messages.south);
         \draw[arrow] (messages) -- (aggregate);
         \draw[arrow] (aggregate) -- (output);
         \draw[residual] (input.south) |- (self.west);
         \draw[residual] (self.east) -| (output.south);
     \end{tikzpicture}%
     }
-    \caption{Data flow through one \texttt{GravNetConv} operation. Each node
-    is projected into a learned coordinate space and connected to its
-    \(k\) nearest neighbours within the event. Neighbour features are weighted
-    by learned-space distance, aggregated by their element-wise mean and
-    maximum, and combined with a transformed copy of the original node.
-    Original diagram based on the GravNet operation introduced in
-    Ref.~\cite{qasim2019-gravnet}.}
+    \caption{One \texttt{GravNetConv} operation \cite{qasim2019-gravnet,pyg270-gravnet}.
+    The upper branch determines which nodes send messages and their
+    weights. The lower branch supplies the features to transmit. The
+    dashed path is the node's own contribution within the convolution.}
     \label{fig:gravnet_convolution}
 \end{figure}
