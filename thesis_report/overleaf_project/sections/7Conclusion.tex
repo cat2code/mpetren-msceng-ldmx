@@ -55,6 +55,16 @@ alternative trigger-scintillator geometry that provides information in both
 transverse coordinates (introducing x-coordinates) could also be tested, since it may offer more
 complementary context than the present one-dimensional centroids.
 
+A natural benchmark for hit assignment is the variant of the density-based
+clustering algorithm CLUE implemented in \texttt{ldmx-sw}
+\cite{rovere2020-clue,ldmx-github}. For layer-wise clustering, a first step
+would be to link clusters across ECal layers into candidate electron showers.
+The hits assigned to each shower could then be compared with the neural
+assignments on the same test events. Since the fixed-count models receive
+the true electron count, the comparison should report how often CLUE finds
+the correct number of showers and specify how unmatched clusters, missed
+showers and unassigned hits enter the accuracy calculation.
+
 TRACE should next replace or reduce its dependence on
 canonical \(y\)-ordering. A permutation-invariant loss with event-wise matching,
 such as Hungarian assignment, would align predicted slots to truth during

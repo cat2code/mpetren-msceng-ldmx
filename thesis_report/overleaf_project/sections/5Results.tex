@@ -688,6 +688,12 @@ scope of the experiment. The model is evaluated only on \(2e\) and \(3e\)
 events and it should be recognzied that this is a simpler task. The model essentially solves a binary multiplicity distinction through its three
 slot-validity predictions and it has not been trained to count an unrestricted range of incident electrons, as compared to the \gls{tpad} for example.
 
+Each additional electron contributes a nominal \(8\,\mathrm{GeV}\). In a
+retrospective check using noise-filtered energies, a \(20\,\mathrm{GeV}\)
+threshold on the total ECal energy reached \(99.986\,\%\) accuracy. The
+counting result therefore does not by itself demonstrate shower separation,
+and its robustness to events with large missing energy remains untested.
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.72\linewidth]{config/fig/results/contributor_count_neural_1m.png}
@@ -799,6 +805,11 @@ hard dominant-origin label per hit and exclude simulated noise. The
 \gls{trace} relaxes these assumptions, but remains a preliminary study
 within the same restricted multiplicity domain. 
 %Simulation-flagged noise constitutes only \(0.0092\,\%\) of its hits, which is too little support for a broad claim about noise reconstruction.
+
+The fixed-count comparison establishes how the Transformer and GravNet
+perform relative to each other. Since no rule-based clustering method was
+evaluated on the same events, the gain, if any, from using a learned model
+for hit assignment remains an open question.
 
 Canonical \(y\)-ordering supplies a stable training convention but is not a
 physical identity for an electron. Event-wise permutation alignment removes

@@ -67,3 +67,29 @@ Python counted Unicode characters, including both line breaks between body parag
 **Feed and reading aloud.** Both complete leads fit within 200 characters. V2’s echo of “trace” connects the mystery to the work immediately. V3’s short instructions leave a natural pause for the reader’s guess. Its headline does more work because the feed omits dark matter. Both separate the two percentages into different sentences and give the counting surprise its own paragraph. V3 has the more conversational rhythm and the stronger last line.
 
 Both cover the optional surprise and method questions and contain no sensitive operational details. This is an editorial assessment. An independent lay reader has not tested either version.
+
+## My, Eliot the author's, thoughts
+
+* Among the openings I think B might be the strongest even though I like opening A the best. Opening A is the issue that LDMX is dealing with and this is the root cause of why LDMX is difficult in my opinion, though it is not very specific to my work if I have to be honest. Option B is closer to my work and also a strong opener so that is why I think it is the best probably. Option C puts too much emphasis on a result that is limited so it is definitely not a highlight even though the result is initially promising. At the same time idfk I feel like the opener in B is too inspecific one is also missing out on the bigger picture kind of. 
+
+* I want to include the TRACE model in the popular science summary because I think it gives the reader a concrete example of a ML model and it plants the idea of a general model that supplies many reconstructions at once. 
+
+* Overall thoughts version 2: 
+  * The text is accessible and that is a strength, however, the text has too many paragraph and the text feels stoic as you start over on a new paragraph all the time and it is more difficult for the reader to get an overview. 
+  * The popular science summary also acts a little bit like an abstract in the sense that it summarizes and highlights the more important parts. 
+  * The idea with TRACE is that it does the untangeling AND guesses the number of electrons and what electrons were in the mix. The untangling trained models and experiments are made in a controlled environment where the number of electrons is already implicitly informed to the models and the purpose with TRACE is to take a step towards a general analysis model that take any event display as input and deduce the number of electrons, separate the showers and so on. The initialm models are useless in a practicall sense they are more a controlled experiment and a stepping stone to go to something more real. TRACE was not adjusted to be able to work in a production environment but that would be the next steps to test that and also to run it on lower resolution data that is accessible at that stage in real time. This is not something that all has to be explicitly said but that is the context that is WHY TRACE was made as a step towards that type of model where ML can be used for real use for LDMX. 
+  * I think I would still choose version 1 over version 2 even though I like many of the improvements in version 2. I think that version 1 has a better read thread and gives the reader a better overview its flaws can be fixed where the anoligies are put first instead of alst and where some formulations can be simplified for more popular science summary proper wording
+
+* Overall thoughts version 3: 
+  * This one is very interesting it is read as a stream of thought almost and tells a little story of how stuff was made practically. It is very accessible and kind of cool and it also portrays the practical issue I had quite clearly.
+  * It still also is hurt by having too many paragraphs in my opinion. It becomes stoic to read. Too stoic. 
+  * "I built a network called TRACE" should rather be "I built a network I named TRACE" to make it clear that it is not something I found online. 
+  * I think if version 3 could be rewritten into 5-6 paragraphs in total still in line with the LTH rules and limitations it could be more interesting. 
+  * It is maybe a smudge too newbie-friendy it is almost catered to a child and not an adult. 
+  * I think mentioning or explaining the context of LDMX should not be last it should be early. 
+  * It is correct that the problem should be stated in an analogy early on for the reader and how it ties into LDMX
+  * After this I should say what I did and propose the tool that I have used 
+  * I should mention that I tested two variants with one similarity and maybe even mention the context that gravnet has been popular in HEP but the recent rise in popularity of the similar alternative transformer makes this also an architecture of interest this argues for why I tested these models it seems quite random now otherwise. 
+
+
+* Overall assessment: It was an interesting read of both for sure it gave new ideas but I would still choose version 1 it feels more safe and home I would just want to work on that a little more I have yet to be convinced of what version 2 and 3 proposes they need more work. 

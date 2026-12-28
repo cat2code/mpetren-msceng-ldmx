@@ -1,0 +1,15 @@
+# Separating electron showers in the search for dark matter
+
+*How do you spot a particle that leaves no trace? In my master’s thesis, that question led me to a single detector cell. When two electron showers deposit energy there, which one contributes more?*
+
+Imagine a billiard ball glancing off an invisible one. By measuring how the visible ball changes speed and direction, you could work out how much momentum it transferred. The planned Light Dark Matter Experiment (LDMX) will use a similar idea. Physicists will fire electrons at a thin tungsten target and look for a large change in momentum that the visible particles cannot explain. Newly created dark matter particles might have carried the missing momentum away. An ordinary particle that escaped notice could give much the same impression.
+
+Keeping track of the visible particles is a challenge in itself. An energetic electron can set off a shower of particles that deposit energy in many tiny cells. Turn up the beam intensity and we stand a better chance of seeing a rare collision. The detector is then more likely to record several electrons in the same brief interval. Physicists call this pile-up. The showers can overlap like splashes of red paint, and a cell where two showers meet gives us just one reading.
+
+I began by taking the number of electrons as given. How well could we then separate their showers? I trained two types of neural network, GravNet and a Transformer, on simulated events where I could trace each deposit back to its source. Both learnt to interpret each reading using the pattern of energy across the cells and clues from sensors along the incoming beam. The list of readings could vary in length and the order didn’t matter.
+
+In new simulations with two electrons, the Transformer assigned about 84 per cent of the cell readings to the shower that had contributed the most energy. With three electrons, the figure fell to 75 per cent. GravNet came close in both cases. The greater the overlap, the harder the showers generally were to separate. Yet even a correct answer left a question open. Had that shower supplied all the energy in the cell, or just over half?
+
+I built a network I named TRACE to estimate which showers contributed to each cell and in what proportions. This time the network also had to work out the electron count as it separated the showers. Given a choice between two electrons and three, it got the count wrong just 17 times in 100,000 simulated test events. Estimating the shares proved much harder.
+
+Keeping more events with pile-up could help LDMX make better use of its beam. I built software that future researchers can use to extract readings from LDMX simulations, prepare examples and train and test new models. One question they could explore takes us back to that single cell. I worked entirely with simulations and had access to individual cell readings. In the proposed design, the system that decides in real time which events to keep adds the readings of nine neighbouring cells together. How much of each shower could we still reconstruct from that coarser picture?

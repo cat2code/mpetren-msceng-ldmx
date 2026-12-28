@@ -86,3 +86,5 @@ external/*
 # Local agent handover notes
 # =========================
 .thesis_agents/
+
+*/compiled_projects/*
