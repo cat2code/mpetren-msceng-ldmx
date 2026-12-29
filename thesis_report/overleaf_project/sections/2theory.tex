@@ -17,8 +17,10 @@ experiment and measure the recoil of a beam electron
 
 One LDMX benchmark introduces a \gls{dark photon} \(A'\) that couples
 weakly to charged particles through kinetic mixing with the photon.
-In \emph{dark bremsstrahlung}, an electron scatters in the field of a
-nucleus \(Z\) and radiates an \(A'\). The production and subsequent
+It can thereby connect \gls{sm} particles to dark matter
+(Figure~\ref{fig:sm_dm_dark_photon}).
+In \emph{dark bremsstrahlung} (Figure~\ref{fig:dark_bremsstrahlung_feynman}),
+an electron scatters in the field of a nucleus \(Z\) and radiates an \(A'\). The production and subsequent
 invisible decay into a dark matter pair are written as \cite{akesson2018-ldmx}
 \[
     e^- Z \longrightarrow e^- Z A',
@@ -29,6 +31,26 @@ The pair \(\chi\bar{\chi}\) escapes detection. LDMX looks for a
 of its energy and acquired appreciable momentum transverse to the beam,
 with no other visible particles to account for the imbalance
 \cite{ldmx2025-overview}.
+
+\begin{figure}[htbp]
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{config/fig/dark_photon_feynman.jpg}
+        \caption{Feynman diagram of conversion of a pair of \gls{sm} particles into a
+        pair of dark matter (DM) particles, mediated by a dark photon \(A'\).}
+        \label{fig:sm_dm_dark_photon}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{config/fig/dark_bremsstrahlung_feynman.jpg}
+        \caption{Feynman diagram-sketch of dark bremsstrahlung.
+        The electron scatters and radiates a dark photon \(A'\), which decays into
+        an invisible dark matter particle-antiparticle pair \(\chi\bar{\chi}\). The
+        recoiling electron provides a visible signature by the law of conservation of momentum. Inspired by Ref.~\cite{helgstrand2025veto_power}.}
+        \label{fig:dark_bremsstrahlung_feynman}
+    \end{minipage}
+\end{figure}
 
 Ordinary \gls{bremsstrahlung} can also leave a low-energy electron.
 An energetic photon usually produces a visible shower, but it can instead

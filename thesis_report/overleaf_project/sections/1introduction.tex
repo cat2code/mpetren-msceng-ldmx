@@ -1,14 +1,14 @@
 \glsresetall
-The \gls{ldmx} is designed to search for sub-GeV dark matter by measuring
-how the momentum of a beam electron changes as it crosses a thin target.
+The \gls{ldmx} is designed to search for sub-GeV \gls{dm} by measuring
+how the momentum of a beam electron changes as it crosses a thin tungsten target.
 A large imbalance that visible particles cannot account for could signal
-the production of invisible particles \cite{ldmx2025-overview}. Increasing
+the production of invisible \gls{dm} particles \cite{ldmx2025-overview}. Increasing
 the beam intensity gives more opportunities to observe a rare interaction.
 It also makes it more likely that several electrons arrive in the same
 readout window. How much of the detector response can then be attributed
 to each electron?
 
-Each electron can produce a shower spanning many cells of the
+Each electron entering the detector produces an electromagnetic shower spanning many cells of the
 \gls{ecal}. Under these \gls{pile-up} conditions, two showers may overlap
 across several layers and even deposit energy in the same cell. The
 readout then gives one hit with a single energy. The pattern of hits in
@@ -20,7 +20,7 @@ Simulation makes it possible to trace each deposit back to a beam electron.
 These associations provide training examples for supervised \gls{ml}.
 The models studied here treat each event as an unordered set of detector
 objects. This allows them to learn how the interpretation of a hit depends
-on the rest of the event, even when the number of objects varies.
+on the rest of the event, even when the number of objects varies and comes from heterogenous subdetectors.
 
 \subsection{Research Questions}
 
@@ -39,9 +39,11 @@ either two (\(2e\)) or three (\(3e\)) beam electrons.
     distinguish \(2e\) from \(3e\) events while separating the showers?
 \end{enumerate}
 
-The third question motivated the \gls{trace}. As an exploratory extension,
+The third question motivated the multi-task model \gls{trace}. As an exploratory extension,
 TRACE also predicts which electrons contribute to each hit and in what
 proportions.
+
+\textbf{Opinion: The third question alone didnt motivate the multi-task model. It is also motivated by considering the realistic scenario where the incoming number of electrons is unknown. The first "baseline models" are most likely only interesting for offline research purposes and acted as a suitable starting point. The ultimate premise with a reconstruction model is to have something that can work in an online setting and that can count the number of electrons and analyze their separation and how it affects analysis, therefore being perhaps the ultimate trigger online reconstruction possible! TRACE was bascially a step towards that somewhat. Maybe this is too much information to cram in the introduction honestly maybe this is something that should be left tot he actual report but I think this perspective should be included in some way.}
 
 To test how sensitive hit assignment and counting are to the upstream
 measurements, separate studies remove the trigger-pad tracks derived
@@ -49,7 +51,11 @@ from the TS. Since the tracks are removed only at inference time, these
 tests cannot separate the value of the measurements from the effect of
 changing the input distribution.
 
+\textbf{Opinion: should the limiation of the tpad ablation studies be disclosed already at research questions and aims? It was a research question but there was not enough time to test it properly it feels a bit dull to downplay the aim of the tpad ablation study here already.}
+
 The study uses full-resolution ECal hits for offline reconstruction of
 simulated events without a dark matter signal. The \texttt{ml\_ldmx}
 framework developed here supports reuse of the data preparation, training
 and evaluation procedures~\cite{ml_ldmx-github}.
+
+\textbf{Opinion: perfect paragraph!}

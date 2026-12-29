@@ -1,60 +1,62 @@
-# Thesis review. Five-minute brief
+# Morning brief. 29 December 2026
 
-Source checked 27 December 2026, 23:39 CET, against the working draft in `thesis_report/overleaf_project/`. **The overnight review reproduced the main table numbers from saved results and found no issue requiring new training.** Of the ten fixes below, one is done in source, one is partly done, and eight are open. PDF verification is still pending.
+**Your drawings are back, the front page is tightened and the small factual fixes are in.** Nothing is committed. I also inspected all 71 pages of your PDF. No new training is needed. My edits have not been compiled, so the next Overleaf build is the test.
 
-**Title settled.** *Which Electron?* with the subtitle *Hit-Level Reconstruction of Overlapping Showers in LDMX with Transformers and Graph Neural Networks* is in `main.tex`. The printed title alternatives, the stray full stop on the acknowledgements page and the bold “LK feedback” note are gone from source.
+## Do this first, in order
 
-## Fix before publication
+1. **Skim the [change log](09_change_log.md).** Twelve small edits, each with before and after.
+2. **Paste the fixes you agree with** from [ready to paste](10_ready_to_paste.md). Section A has errors any reader would notice, such as a broken sentence in §4.3.3.
+3. **Update Overleaf.** Upload the seven files changed overnight:
+   - `main.tex`
+   - `sections/00abstract.tex`, `2theory.tex`, `4Methodology.tex`, `5Results.tex`, `8Appendix.tex`
+   - `config/tables/results_baseline_tpad_ablation.tex`
 
-| # | Status | What was verified or still needs doing | Detail |
-|---|---|---|---|
-| 1 | **Done in source** | The printed title suggestions and stray full stop were removed from `main.tex`. The bold “LK feedback” note was removed from `4Methodology.tex`. Confirm in the PDF. | [06](06_editorial_review.md) |
-| 2 | **Open** | Disclose that scoring restricts TRACE's predicted slots using the true electron count for the 84.13% and 74.39% hit-assignment results. §4.3.2 already says the events were grouped by true multiplicity, but still describes aligning all three slots. Clarify the scoring in the abstract, §4.3.2, §4.4.1, Table IX and Conclusions. TRACE infers the count from detector inputs. | [01, P11](01_scientific_integrity.md) |
-| 3 | **Partial** | The abstract now mentions the total-energy cue. §4.3.3 gives the nominal 8 GeV per electron and the retrospective 20 GeV threshold result (99.986% on truth-noise-filtered energies). Add the caveat where the result is restated in §4.4.1 and the Conclusions. | [08](08_results_reconciliation.md) |
-| 4 | **Open** | Figure 25 still uses the development validation plot in `5Results.tex`. Use the [final-test preview](previews/figure_25_final_test.png) and update the caption and discussion together. | [07](07_production_review.md) |
-| 5 | **Open** | `5Results.tex` still attributes the magnetic deflection to Lenz's law. Use the Lorentz force explanation and qualify the interpretation of the width. | [01, P6](01_scientific_integrity.md) |
-| 6 | **Open** | `4Methodology.tex` and `5Results.tex` still confuse logits and softmax probabilities. Define confidence from the maximum softmax probability and entropy from the full probability distribution. | [06](06_editorial_review.md) |
-| 7 | **Open** | `5Results.tex` and Table VIII still credit slot validity for the move from 0.141 to 0.115. Credit the joint post-processing, including the selected contributor set. | [02](02_implementation_consistency.md) |
-| 8 | **Open** | Table VII still labels 83.274% simply “Energy-weighted accuracy”. Mark its energy-optimal alignment and retain both that value and 83.18%. | [08](08_results_reconciliation.md) |
-| 9 | **Open** | The parenthesis in `5Results.tex` still says the baselines have a count head. Delete it. | [02](02_implementation_consistency.md) |
-| 10 | **Open** | Change the standardisation range to 3–8 in `4Methodology.tex` and `8Appendix.tex`. Keep the separate description of 3–6 as the ECal-only columns in Methodology. | [02](02_implementation_consistency.md) |
+   Also upload `gravnet_convolution.tex` and `transformer_encoder.tex` from `config/fig/`. **Overleaf has old versions of these two**, and their text runs outside the boxes.
+4. **Recompile from scratch**, so that cached citation numbers are cleared. Put the PDF and log in `compiled_projects/02/`.
 
-## Worth doing
+## New from the PDF
 
-- Figure 26 still uses the original asset and caption. Use the [preview](previews/figure_26_contributors.png) and align the caption with its labels and row totals.
-- The citation pass is open. The two publication updates, the PyTorch 2.7 links and the narrower Lai et al. claim are still pending. [04](04_citation_audit.md)
-- The language and TRACE naming pass is open. The acknowledgements still contain the flagged wording and Table IX still says “Slot Model Transformer”. [06](06_editorial_review.md)
-- The abstract has been revised for the counting caveat. The fixed-count baseline assumption and TRACE's truth-conditioned assignment comparison still need the disclosures in [06](06_editorial_review.md).
-- The conclusions still omit depth, confidence, model size and training time. Use those results to close the loop on the three research questions. [05](05_examiner_review.md)
+- **Two citations print as [0]** on printed page 7. Recompiling from scratch may fix it. If not, see [10](10_ready_to_paste.md), G1.
+- **The log has 92 LaTeX errors**, all from the glossary. The pages still print, but with a large gap. A likely one-line fix is in [10](10_ready_to_paste.md), G2.
+- **PyTorch Geometric's paper lost its citation** when Chapter 2 was shortened. See [11](11_chapters_1_2_cuts.md).
 
-## Decisions for Eliot
+Every page finding is in [07](07_production_review.md), Part 2.
 
-1. **Settled and applied in source, 28 December.** Scope and Limitations acknowledges the missing rule-based hit-assignment benchmark. Outlook proposes the LDMX variant of CLUE for a future comparison on the same test events. Check the new citations in the next build.
-2. **Table VII.** Relabel the energy row (recommended), or drop it.
-3. **Design-report Figures 1 and 2.** Use appears consistent with Lund's guidance for theses. A short confirmation through your supervisor would settle it.
-4. **Generative AI statement.** Confirm it covers every tool used.
-5. **Chapter 1–2 revision.** Confirm that you have reviewed it.
-6. **Front page.** The title is settled. The source still uses `\today` and shows your personal email. The fixed date and public email choices are open.
+## The ten fixes
 
-## Sound as it stands
+| # | Fix | Status |
+|---|---|---|
+| 1 | Printed drafting notes | **Done**, confirmed in the PDF |
+| 2 | TRACE's hit accuracy is scored with the true electron count | Abstract done. Results, Table IX and Conclusions: [10](10_ready_to_paste.md), B |
+| 3 | Counting caveat about total energy | Abstract and §4.3.3 done. §4.4.1 and Conclusions: [10](10_ready_to_paste.md), C |
+| 4 | Old confidence plot (`confidence_accuracy_by_layer.png`) | Open: [10](10_ready_to_paste.md), E |
+| 5 | Lenz's law | **Done** |
+| 6 | Logits and probabilities | **Done** |
+| 7 | What improved the fraction error | Open: [10](10_ready_to_paste.md), D |
+| 8 | Table VII energy row | **Done** |
+| 9 | “Count head” remark | **Done** |
+| 10 | Standardised columns 3–8 | **Done** |
 
-- The Transformer and GravNet results, their paired comparison and its confidence intervals.
-- 17 counting errors in 100,000. Training and test events are separate within every run.
-- The physics background, and the caution about seeds, real data and trigger latency.
-- All 31 references exist. The origin-ID fix is confirmed to be in `ldmx-sw` v4.7.3.
+Fixes 2, 3 and 7 matter most, because they affect what the results mean.
+
+## Your decisions
+
+1. **Chapters 1–2.** You have not read the short version yet. I recommend keeping it, with four small additions listed in [11](11_chapters_1_2_cuts.md).
+2. **Generative AI statement.** It names only ChatGPT and Codex, and says all generated content was reviewed. Add any other tools you used, including Claude, and make sure the review statement is true for Chapters 1–2.
+3. **LDMX design report figures.** The cutaway and the ECal schematic are reproduced from it. A short confirmation through your supervisor would settle reuse.
+
+Settled: the title, the missing rule-based comparison, Table VII, `\today`, your email on the front page, and the popular science summary.
+
+## If there is time
+
+- Replace the unreadable contributor matrix: [10](10_ready_to_paste.md), F.
+- Reference updates, [04](04_citation_audit.md), and language corrections, [06](06_editorial_review.md).
+- Answer all three research questions in the Conclusions. Depth, confidence, model size and training time are missing: [05](05_examiner_review.md).
 
 ## Still uncertain
 
-- The exact PyTorch Geometric version installed on COSMOS, and the settings of the original single-electron sample.
-- Whether noise hits were removed from the descriptive figures as the text claims (01, P7).
-- Layout. The compiled PDF has not been inspected.
+- Whether the date now fits on page 1. By measurement it should, with some margin.
+- The PyTorch Geometric version on COSMOS, and the settings of the original single-electron sample.
+- Whether noise hits were removed from the descriptive figures, as the text says ([01](01_scientific_integrity.md), P7).
 
-## Order of work
-
-1. Resolve the remaining decisions and apply the open and partial fixes, followed by the references and language corrections.
-2. Compile the latest draft on Overleaf. Give the next reviewer the PDF and, if available, `main.log` and the Biber log (`main.blg` or `output.blg`).
-3. Use the local handoff in `.thesis_agents/NEXT_AGENT.md` to reconcile intervening source edits and complete Part 2 of [07](07_production_review.md) on that build.
-
-Reports 01 and 03 were written in parallel with 08. Where they call the energy difference or the origin of Figure 25 unresolved, 08 and 03 settle it.
-
-Reports. [01 physics](01_scientific_integrity.md) · [02 implementation](02_implementation_consistency.md) · [03 statistics](03_statistical_review.md) · [04 citations](04_citation_audit.md) · [05 examiner](05_examiner_review.md) · [06 editorial](06_editorial_review.md) · [07 production](07_production_review.md) · [08 results](08_results_reconciliation.md)
+Earlier reports: [01 physics](01_scientific_integrity.md) · [02 implementation](02_implementation_consistency.md) · [03 statistics](03_statistical_review.md) · [04 citations](04_citation_audit.md) · [05 examiner](05_examiner_review.md) · [06 editorial](06_editorial_review.md) · [08 results](08_results_reconciliation.md). Their line numbers are from 27 December.

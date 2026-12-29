@@ -6,19 +6,21 @@ showers and obscure the origin of individual hits. This thesis evaluates
 Transformer and GravNet for supervised hit-level reconstruction of simulated two- and three-electron
 pile-up events represented as unordered variable-size detector-object sets.
 
-On held-out test samples, the Transformer achieved permutation-invariant pooled
-hit accuracies of \(84.20\,\%\) for two-electron events and \(74.84\,\%\)
-for three-electron events, or $89.76\%$ and $83.18\%$ respectively for the energy weighted variants. GravNet performed similarly, with a small observed
+Given the electron count, the Transformer achieved permutation-aligned pooled
+hit accuracies of \(84.20\,\%\) for two-electron and \(74.84\,\%\) for
+three-electron events on held-out test samples, or \(89.76\,\%\) and
+\(83.18\,\%\) when weighted by energy. GravNet performed similarly, with a small observed
 Transformer advantage. The lower three-electron performance
 is consistent with greater shower overlap.
 
 Beyond hit-level assignment, the exploratory \gls{mlpf}-inspired \gls{trace}
 adds an event-level output: the electron count, inferred from predicted electron
 slots. It distinguished two- from three-electron events with \(99.983\,\%\)
-accuracy. In these samples, total calorimeter energy alone is also highly
-informative about the count. The model also retained nearly the same hit assignment performance as the
-baselines while predicting contributor sets and energy fractions, with an exact
-contributor-set accuracy of \(72.41\,\%\). Mixed deposits remained the main reconstruction challenge.
+accuracy, although total calorimeter energy alone is also highly informative
+about the count in these samples. When scored using the true electron count, its
+hit assignment was close to that of the baselines. TRACE also predicts
+contributor sets and energy fractions, with an exact contributor-set accuracy
+of \(72.41\,\%\). Mixed deposits remained the main reconstruction challenge.
 
 Inference-time trigger-pad ablations produced statistically resolved changes,
 but could not distinguish useful detector information from the distribution

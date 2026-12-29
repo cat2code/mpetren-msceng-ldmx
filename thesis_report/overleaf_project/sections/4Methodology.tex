@@ -485,7 +485,7 @@ are mapped to canonical-\(y\) classes when each event is loaded.
 
 % "Continous columns" was difficult to understand not intuitive for the reader and I added text that are necessary to explain better it has to be referenced with the entries that are integers or float values, but there is a better way to explain this that flows better... something more intuitive had to be added that references to the equation 
 %How are they standardized? What does that mean specifically? Are they normalized into a range like from 0 to 1? IS THE LOG TRANSFORM PREPROCESSING BEFORE OR AFTER THIS?
-After the split, the six continuous columns 3--6 in
+After the split, the six continuous columns 3--8 in
 Equation~\eqref{eq:combined_event_tensor} are standardized using means and
 standard deviations calculated from the training set only. The two binary
 detector-type columns are not standardized. The same training statistics are
@@ -767,7 +767,7 @@ are used separately to show which origin groups are confused.
 
 \subsubsection{Prediction Confidence}
 
-The model converts its output scores into normalised class scores (logits) with a
+The model converts its output scores (logits) into normalised class scores with a
 softmax function. The largest score is called the hit confidence. Normalised
 entropy for hit \(h\) is
 \begin{equation}

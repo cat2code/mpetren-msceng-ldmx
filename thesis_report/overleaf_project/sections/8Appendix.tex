@@ -122,7 +122,7 @@ each model run.
 
 Standardisation is applied after ECal and trigger-pad rows have been placed in
 the common tensor. Means and standard deviations are calculated
-from the continuous columns (3--6 of Eq. \ref{eq:combined_event_tensor}) of the heterogeneous training representation,
+from the continuous columns (3--8 of Eq. \ref{eq:combined_event_tensor}) of the heterogeneous training representation,
 including zero-filled fields, before a model-specific view is selected. The
 binary detector-type mask columns retain the row identity after scaling.
 Then the model view is selected to be restricted to only the \gls{ecal} then it uses the same scaling fitted on the common representation.
